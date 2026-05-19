@@ -78,6 +78,13 @@
       margin-left: 8px;
       letter-spacing: 1px;
     }
+    .step-box {
+      background: rgba(255, 107, 0, 0.1);
+      border-left: 4px solid var(--orange);
+      padding: 16px;
+      margin: 16px 0;
+      border-radius: 4px;
+    }
   </style>
 </head>
 <body>
@@ -118,15 +125,17 @@
   <h2>4. Compartición de datos</h2>
   <p>No vendemos ni compartimos tu información personal con terceros, excepto en los siguientes casos:</p>
   <ul>
-    <li><strong>Listas cooperativas:</strong> los datos que compartes en listas colaborativas son visibles para los demás miembros de esa lista.</li>
+    <li><strong>Listas cooperativas:</strong> los datos que compartes en listas colaborativas (películas, comentarios, valoraciones, nombre y avatar) son visibles para los demás miembros de esa lista seleccionados por ti.</li>
     <li><strong>Proveedores de servicio:</strong> utilizamos Supabase para el backend y Google para la autenticación. Estos proveedores tienen sus propias políticas de privacidad.</li>
     <li><strong>Obligaciones legales:</strong> podemos divulgar información si así lo requiere la ley.</li>
   </ul>
 
   <h2>5. Contenido Generado por Usuarios (CGU) <span class="new-badge">NUEVO</span></h2>
-  <p>StreamDEX permite a los usuarios publicar comentarios en listas cooperativas. Como plataforma responsable, aplicamos las siguientes medidas:</p>
+  <p>StreamDEX permite a los usuarios crear listas compartidas (cooperativas) y publicar comentarios. Como plataforma responsable, aplicamos las siguientes medidas:</p>
   <ul>
-    <li><strong>Normas de comunidad:</strong> antes de publicar su primer comentario, cada usuario debe aceptar explícitamente las normas de la comunidad, que prohíben el contenido ofensivo, insultos, odio, pornografía y spam.</li>
+    <li><strong>Listas compartidas (cooperativas):</strong> puedes crear listas y compartirlas con otros usuarios. Los datos compartidos (películas, comentarios, valoraciones) serán visibles para los miembros de esa lista.</li>
+    <li><strong>Comentarios:</strong> puedes publicar comentarios en películas dentro de listas cooperativas. Antes de publicar tu primer comentario, deberás aceptar explícitamente las normas de comunidad.</li>
+    <li><strong>Normas de comunidad:</strong> los comentarios deben ser respetuosos y no pueden contener contenido ofensivo, insultos, odio, pornografía o spam.</li>
     <li><strong>Sistema de denuncia:</strong> cualquier usuario puede denunciar un comentario inapropiado. Los reportes son revisados por NeurHex Thinkers Factory en un plazo máximo de 24 horas.</li>
     <li><strong>Sistema de bloqueo:</strong> los usuarios pueden bloquear a otros usuarios para dejar de ver su contenido de forma inmediata.</li>
     <li><strong>Moderación:</strong> NeurHex Thinkers Factory se reserva el derecho de eliminar cualquier contenido que incumpla las normas de la comunidad y de suspender o eliminar las cuentas de los usuarios infractores.</li>
@@ -147,8 +156,30 @@
   </ul>
   <p>Para ejercer estos derechos, contacta con nosotros en <a href="mailto:privacy@neur-hex.com">privacy@neur-hex.com</a>.</p>
 
-  <h2>8. Eliminación de cuenta</h2>
-  <p>Puedes eliminar tu cuenta en cualquier momento desde la sección de perfil de la App. Al eliminar tu cuenta, se borrarán todos tus datos personales de nuestros servidores en un plazo máximo de 30 días. Los datos compartidos en listas cooperativas pueden permanecer de forma anonimizada.</p>
+  <h2>8. Solicitar eliminación de cuenta y datos</h2>
+  <p>Puedes eliminar tu cuenta en cualquier momento siguiendo estos pasos:</p>
+
+  <div class="step-box">
+    <strong>Opción 1: Desde la aplicación StreamDEX (recomendado)</strong>
+    <ol style="margin-top: 8px; padding-left: 20px;">
+      <li>Abre la aplicación StreamDEX</li>
+      <li>Ve a la pestaña "USUARIO" (perfil)</li>
+      <li>Haz clic en el botón "Eliminar cuenta"</li>
+      <li>Confirma la eliminación</li>
+    </ol>
+  </div>
+
+  <div class="step-box">
+    <strong>Opción 2: Por correo electrónico</strong>
+    <p style="margin-top: 8px;">Si prefieres solicitar la eliminación por correo:</p>
+    <ul style="margin-top: 8px;">
+      <li>Envía un email a: <a href="mailto:privacy@neur-hex.com">privacy@neur-hex.com</a></li>
+      <li>Asunto: "Solicitar eliminación de cuenta"</li>
+      <li>Incluye el email asociado a tu cuenta de StreamDEX</li>
+    </ul>
+  </div>
+
+  <p style="margin-top: 20px;"><strong>Resultado de la eliminación:</strong> Al eliminar tu cuenta, se borrarán todos tus datos personales de nuestros servidores en un plazo máximo de 30 días. Los datos compartidos en listas cooperativas pueden permanecer anonimizados para mantener el historial de la comunidad.</p>
 
   <h2>9. Seguridad</h2>
   <p>Implementamos medidas técnicas y organizativas para proteger tu información, incluyendo cifrado en tránsito (HTTPS/TLS) y en reposo. Sin embargo, ningún método de transmisión por Internet es 100% seguro.</p>
