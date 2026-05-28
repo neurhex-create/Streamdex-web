@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreamDEX</title>
+  <script>
+    const path = window.location.pathname;
+    const tmdbId = path.split('/movie/')[1]?.replace(/\/$/, '');
+    if (tmdbId) {
+      window.location.href = 'streamdex://movie/' + tmdbId;
+      setTimeout(() => {
+        window.location.href = 'https://play.google.com/store/apps/details?id=com.hex.neur.streamdex';
+      }, 2500);
+    }
+  </script>
+</head>
+<body style="background:#0A0A0A;color:#F0F0F0;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0">
+  <div style="text-align:center">
+    <div style="font-size:48px;margin-bottom:16px">🎬</div>
+    <p style="color:#FF6B00;font-size:18px;font-weight:600">Abriendo StreamDEX...</p>
+    <p style="color:#666;font-size:13px;margin-top:8px">Si no se abre, instala la app</p>
+  </div>
+</body>
+</html>
