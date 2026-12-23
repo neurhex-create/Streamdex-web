@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!-- Página de confirmación de los correos de reporte (función notify-report).
+     Se publica en la raíz del repositorio de la web: https://streamdex.neur-hex.com/moderar.html
+     Abrirla no hace nada: la acción solo se ejecuta al pulsar el botón. -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Moderación · StreamDEX</title>
+<style>
+  :root {
+    --negro: #000000; --fondo: #232327; --texto: #FAFAFA; --texto-suave: #BDBDC6;
+    --naranja: #FF6B00; --error: #EF4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 8px; height: 100vh; height: 100dvh; background: var(--negro); color: var(--texto);
+    font: 16px/1.5 "TeX Gyre Adventor", "Century Gothic", Questrial, sans-serif;
+  }
+  main {
+    height: 100%; max-width: 560px; margin: 0 auto; padding: 24px 16px; border-radius: 28px;
+    background: var(--fondo); display: flex; flex-direction: column; justify-content: flex-end;
+  }
+  h1 { font-size: 26px; line-height: 1.25; margin: 0 0 10px; }
+  p { margin: 0 0 20px; color: var(--texto-suave); }
+  button {
+    min-height: 54px; width: 100%; border: 0; border-radius: 16px; font: inherit; font-weight: 700;
+    background: var(--naranja); color: var(--negro); cursor: pointer;
+  }
+  button.peligro { background: var(--error); }
+  button:disabled { opacity: .6; cursor: default; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <div aria-live="polite">
+    <h1 id="titulo">Enlace no válido</h1>
+    <p id="detalle">Abre esta página desde un correo de reporte de StreamDEX.</p>
+  </div>
+  <button id="boton" type="button" hidden></button>
+</main>
+<script>
+  const FUNCION = 'https://txzhoaqxqfgrqozhsnsa.supabase.co/functions/v1/notify-report';
+  const TEXTOS = {
+    delete: {
+      titulo: '🗑️ ¿Eliminar el comentario?',
+      detalle: 'Se borrará para todos los miembros de la lista. No se puede deshacer.',
+      boton: 'Eliminar comentario',
+      hecho: '🗑️ Comentario eliminado',
+      nada: 'Ese comentario ya no existía.',
+    },
+    ignore: {
+      titulo: '✔️ ¿Ignorar el reporte?',
+      detalle: 'El comentario se queda como está y el reporte queda revisado.',
+      boton: 'Ignorar reporte',
+      hecho: '✔️ Reporte ignorado',
+      nada: 'Ese reporte ya no existía.',
+    },
+  };
+  const $ = (id) => document.getElementById(id);
+  const mostrar = (titulo, detalle) => {
+    $('titulo').textContent = titulo;
+    $('detalle').textContent = detalle;
+  };
+
+  const token = location.hash.slice(1);
+  let textos;
+  try {
+    // Solo para elegir el texto: quien comprueba la firma es el servidor.
+    const datos = token.split('.')[0].replace(/-/g, '+').replace(/_/g, '/');
+    textos = TEXTOS[JSON.parse(atob(datos)).a];
+  } catch { /* se queda «Enlace no válido» */ }
+
+  if (textos) {
+    mostrar(textos.titulo, textos.detalle);
+    const boton = $('boton');
+    boton.textContent = textos.boton;
+    boton.classList.toggle('peligro', textos === TEXTOS.delete);
+    boton.hidden = false;
+    boton.addEventListener('click', async () => {
+      boton.disabled = true;
+      try {
+        const r = await fetch(FUNCION, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token }),
+        });
+        if (r.status === 403) {
+          boton.hidden = true;
+          mostrar('Enlace caducado o no válido', 'Los enlaces de los correos sirven durante 14 días.');
+          return;
+        }
+        if (!r.ok) throw new Error(r.status);
+        const { encontrado } = await r.json();
+        boton.hidden = true;
+        mostrar(textos.hecho, encontrado ? 'Ya puedes cerrar esta página.' : textos.nada);
+      } catch {
+        boton.disabled = false;
+        mostrar('No se ha podido completar', 'Comprueba la conexión y vuelve a pulsar el botón.');
+      }
+    });
+  }
+</script>
+</body>
+</html>
